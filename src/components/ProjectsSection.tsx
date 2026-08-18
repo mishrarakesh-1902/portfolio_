@@ -8,6 +8,7 @@ interface Project {
   category: string;
   description: string;
   githubUrl: string;
+  liveUrl?: string;
   tech: string[];
   metrics: { label: string; value: string }[];
 }
@@ -19,7 +20,8 @@ const projects: Project[] = [
     category: 'REAL-TIME / GEOSPATIAL PLATFORM',
     description:
       'Architected a real-time ride-matching system using Socket.IO room-based broadcasting (per-user and per-booking rooms) and MongoDB 2dsphere geospatial indexing, replacing linear driver search with indexed proximity queries for scalable nearest-driver discovery.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/RideFlow',
+    githubUrl: 'https://github.com/mishrarakesh-1902/Rideflow',
+    liveUrl: 'https://rideflow-qca6.onrender.com/',
     tech: [
       'React.js',
       'TypeScript',
@@ -43,7 +45,8 @@ const projects: Project[] = [
     category: 'FULL-STACK / RENTAL BOOKING',
     description:
       'A full-stack rental booking web application developed using Node.js and Express. Features property listing, full user authentication, location search and filtering, user reviews, and integrated Mapbox APIs for location visualization.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/Wanderlust',
+    githubUrl: 'https://github.com/mishrarakesh-1902/wanderlust',
+    liveUrl: 'https://majorproject-lg4r.onrender.com/',
     tech: [
       'Node.js',
       'Express.js',
@@ -65,7 +68,8 @@ const projects: Project[] = [
     category: 'MERN / GENERATIVE AI',
     description:
       'A MERN stack platform integrating multiple generative AI services. Implements text generation workflows, automated AI text summarization, Stability AI API integrations for real-time text-to-image creation, and custom chatbot interfaces.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/AI_Tools_Hub',
+    githubUrl: 'https://github.com/mishrarakesh-1902/AI_TOOL_HUB',
+    liveUrl: 'https://ai-tools-hub-1.onrender.com/',
     tech: [
       'React.js',
       'Node.js',
@@ -87,7 +91,8 @@ const projects: Project[] = [
     category: 'WEBRTC / VIDEO STREAMING',
     description:
       'Developed a real-time peer-to-peer video calling and live chat application using the MERN stack. Integrates WebRTC for zero-latency peer connection, Socket.IO rooms for signaling, and a responsive custom UI for smooth communication.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/ApnaVideoCall',
+    githubUrl: 'https://github.com/mishrarakesh-1902/Apna-Video-Call',
+    liveUrl: 'https://apna-video-call-1-3lr7.onrender.com/',
     tech: [
       'React.js',
       'Node.js',
@@ -110,7 +115,8 @@ const projects: Project[] = [
     category: 'MACHINE LEARNING / COMPUTER VISION',
     description:
       'Used YOLOv4 and OpenCV to build an intelligent traffic monitoring system featuring real-time vehicle detection, lane mapping, and tracking, integrated with a Streamlit interface for live video analytics dashboards.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/TrafficDetectionSystem',
+    githubUrl: 'https://github.com/mishrarakesh-1902/traffic-detection',
+    liveUrl: 'https://traffic-detection.streamlit.app/',
     tech: [
       'Python',
       'YOLOv4',
@@ -131,7 +137,8 @@ const projects: Project[] = [
     category: 'E-COMMERCE / WEB PLATFORM',
     description:
       'An online shopping platform built with Django. Implements a dynamic product listing inventory, persistent cart system, custom user authentication flow, and robust brand management via Django\'s built-in administration panel.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/E-shopper',
+    githubUrl: 'https://github.com/mishrarakesh-1902/e-commerce',
+    liveUrl: 'https://e-commerce-4-l3fc.onrender.com/',
     tech: [
       'Python',
       'Django',
@@ -152,7 +159,8 @@ const projects: Project[] = [
     category: 'E-COMMERCE / MACHINE LEARNING',
     description:
       'Architected a full-stack Django marketplace connecting farmers to buyers. Built a Random Forest crop recommendation engine achieving 95.5% test accuracy across 22 crop classes, and re-engineered an XGBoost yield-prediction model to eliminate data leakage, achieving a validated R² of 0.93.',
-    githubUrl: 'https://github.com/mishrarakesh-1902/FarmMarket',
+    githubUrl: 'https://github.com/mishrarakesh-1902/Farm_Market',
+    liveUrl: 'https://farm-market-1.onrender.com/',
     tech: [
       'Python',
       'Django',
@@ -176,6 +184,7 @@ const projects: Project[] = [
     description:
       'Engineered a production corporate website end-to-end, achieving a 90+ Lighthouse performance score and sub-2.5s First Contentful Paint. Set up a secure GoDaddy CDN deployment pipeline with SSL/TLS and built a type-safe form validation layer.',
     githubUrl: 'https://github.com/mishrarakesh-1902/PinakiTechLive',
+    liveUrl: 'https://pinakitechlive.com',
     tech: [
       'React 18',
       'TypeScript',
@@ -348,16 +357,30 @@ export const ProjectsSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
-                      style={{ fontFamily: "'Montserrat', sans-serif" }}
-                    >
-                      <span>VIEW ON GITHUB</span>
-                      <span className="text-xs">↗</span>
-                    </a>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3 border border-[#8C6D4F]/50 bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[10.5px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.05)]"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        <span>GITHUB</span>
+                        <span className="text-xs">↗</span>
+                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3 border border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black text-[10.5px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                          style={{ fontFamily: "'Montserrat', sans-serif" }}
+                        >
+                          <span>LIVE DEMO</span>
+                          <span className="text-xs">↗</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                 </div>
